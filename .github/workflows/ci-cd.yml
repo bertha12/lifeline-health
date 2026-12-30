@@ -21,7 +21,7 @@ env:
 jobs:
   backend:
     name: backend
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 15
     # Throwaway PostgreSQL 16 and Redis 7 servers, just for this job.
     services:
@@ -66,7 +66,7 @@ jobs:
 
   frontend:
     name: frontend
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 15
     steps:
       - name: Check out the code
@@ -92,7 +92,7 @@ jobs:
   package:
     name: package
     needs: [backend, frontend]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 10
     steps:
       - name: Check out the code
@@ -120,7 +120,7 @@ jobs:
     if: ${{ false }}
     # Only real changes on main are deployed. Pull requests stop after "package".
     #if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 15
     # The "production" environment holds the secrets. Add a required reviewer
     # to it in Settings > Environments to turn this into Continuous Delivery.
